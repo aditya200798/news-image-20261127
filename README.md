@@ -1,8 +1,8 @@
-# The World in One Page — Friday 27 November 2026 (40 stories)
+# The World in One Page — Friday 27 November 2026 (44 stories)
 
 Entry for the make.fun competition `news-image-20261127`: one image
 summing up the world news of Friday 27 November 2026 — a high-contrast
-ivory broadsheet with **40 dated stories across 9 regions**: 3 illustrated
+ivory broadsheet with **44 dated stories across 9 regions**: 3 illustrated
 heroes (US disables a second Iran-blockade runner; EU summit ends with
 no budget deal; Thanksgiving storm leaves 540,000+ without power),
 9 more illustrated grid stories, and a 28-story wire. Every story carries

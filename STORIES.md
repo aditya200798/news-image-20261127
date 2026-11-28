@@ -1,4 +1,4 @@
-# The 40 stories on the poster — Friday 27 November 2026
+# The 44 stories on the poster — Friday 27 November 2026
 
 Every story below happened, or was first reported, on Friday
 27 November 2026. Headlines, figures and tags match the poster.

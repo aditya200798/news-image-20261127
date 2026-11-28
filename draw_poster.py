@@ -365,12 +365,16 @@ WIRE = [
     (38, "CLIMATE", "Earth above 2C over pre-industrial for 7 straight days, a first. - Phys.org", "REPORTED"),
     (39, "ASIA", "Pakistan building collapse: toll rises to 8, about 10 still missing. - AP", "REPORTED"),
     (40, "SPORT", "Malinin world record 114.81 in Tokyo short programme, beats Chen's 113.97. - AFP", "CONFIRMED"),
+    (41, "OCEANIA", "ASX 200 closes +0.80% at 8,833.6, best week since August; WiseTech +15%. - AAP", "CONFIRMED"),
+    (42, "GEM - AFRICA", "ECOWAS Parliament opens its 2026 second session in Abuja (bloc of 300m people). - Independent NG", "REPORTED"),
+    (43, "GEM - SPACE", "ESA: a software timing glitch cut BepiColombo's Mercury burn to 28 of 37 minutes. - CNN", "REPORTED"),
+    (44, "GEM - LATIN AMERICA", "Ecuador El Nino toll rises: 30 dead, 122,790 impacted, 45,531 displaced. - SNGR", "REPORTED"),
 ]
 
 REGIONS = [
-    ("EUROPE", 9), ("MIDDLE EAST", 6), ("AFRICA", 4), ("ASIA", 7),
-    ("N. AMERICA", 3), ("LATIN AMERICA", 4), ("OCEANIA", 3),
-    ("GLOBAL", 2), ("SPORT / CLIMATE", 2),
+    ("EUROPE", 9), ("MIDDLE EAST", 6), ("AFRICA", 5), ("ASIA", 7),
+    ("N. AMERICA", 3), ("LATIN AMERICA", 5), ("OCEANIA", 4),
+    ("GLOBAL", 3), ("SPORT / CLIMATE", 2),
 ]
 
 NUMBERS = [
@@ -472,7 +476,7 @@ fnt_date = font(SERIF_BOLD, 76)
 tw = text_w(dateline, fnt_date)
 pen.text(((PAGE_W - tw) / 2, y), dateline, font=fnt_date, fill=RED_DARK)
 y += 96
-strap = "40 DATED STORIES  -  9 REGIONS  -  12 ILLUSTRATED SCENES  -  STORY MAP  -  UTC TIMELINE  -  DATE CHECK"
+strap = "44 DATED STORIES  -  9 REGIONS  -  12 ILLUSTRATED SCENES  -  STORY MAP  -  UTC TIMELINE  -  DATE CHECK"
 fnt_strap = font(SANS_BOLD, 27)
 tw = text_w(strap, fnt_strap)
 pen.text(((PAGE_W - tw) / 2, y), strap, font=fnt_strap, fill=INK)
@@ -481,7 +485,7 @@ pen.line([MARGIN, y, MARGIN + CW, y], fill=RULE, width=6)
 y += 14
 
 # --- Heroes ---
-HERO_H = 334
+HERO_H = 322
 col_gap = 20
 col_w = (CW - 2 * col_gap) // 3
 fnt_hero_head = font(SERIF_BOLD, 33)
@@ -503,28 +507,28 @@ for i, (n, scene, kicker, tag, head, body) in enumerate(HEROES):
 y += HERO_H + 14
 
 # --- Map + numbers ---
-SEC_H = 158
+SEC_H = 146
 map_w = 1210
 pen.text((MARGIN, y), "STORY ATLAS - PIN = STORY NUMBER", font=font(SANS_BOLD, 23), fill=INK)
 draw_map(MARGIN, y + 30, map_w, SEC_H - 30)
-pen.text((MARGIN + 12, y + SEC_H - 24), "REGIONS: EUROPE 9 - ME 6 - AFRICA 4 - ASIA 7 - N.AMERICA 3 - LAT.AMERICA 4 - OCEANIA 3 - GLOBAL 2 - SPORT/CLIMATE 2", font=font(SANS_BOLD, 16), fill=(20, 40, 60))
+pen.text((MARGIN + 12, y + SEC_H - 24), "REGIONS: EUROPE 9 - ME 6 - AFRICA 5 - ASIA 7 - N.AMERICA 3 - LAT.AMERICA 5 - OCEANIA 4 - GLOBAL 3 - SPORT/CLIMATE 2", font=font(SANS_BOLD, 15), fill=(20, 40, 60))
 rx = MARGIN + map_w + 20
 rw = CW - map_w - 20
 pen.rectangle([rx, y, rx + rw, y + SEC_H], fill=GOLD_BG, outline=INK, width=3)
 cy = y + 6
 pen.text((rx + 14, cy), "THE DAY IN NUMBERS", font=font(SERIF_BOLD, 27), fill=INK)
-cy += 34
+cy += 32
 fnt_num = font(SANS_BOLD, 24)
 fnt_numlab = font(SANS, 20)
 for val, lab in NUMBERS:
     pen.text((rx + 14, cy), val, font=fnt_num, fill=RED_DARK)
     vw = text_w(val, fnt_num)
     draw_text_block(rx + 22 + vw, cy + 3, lab, fnt_numlab, BODY, rw - 36 - vw, 1.05, max_lines=1)
-    cy += 22
+    cy += 20
 y += SEC_H + 14
 
 # --- Grid scenes ---
-GRID_H = 136
+GRID_H = 130
 fnt_grid_head = font(SERIF_BOLD, 24)
 fnt_grid_body = font(SANS, 17)
 for r in range(3):
@@ -547,7 +551,7 @@ y += 3 * GRID_H + 2 * 12 + 10
 # --- Wire ticker: 4 newspaper columns ---
 pen.line([MARGIN, y, MARGIN + CW, y], fill=RULE, width=5)
 y += 8
-pen.text((MARGIN, y), "THE WIRE - 28 MORE STORIES OF FRIDAY 27 NOVEMBER 2026",
+pen.text((MARGIN, y), "THE WIRE - 32 MORE STORIES OF FRIDAY 27 NOVEMBER 2026",
          font=font(SERIF_BOLD, 34), fill=INK)
 y += 48
 wire_cols = 4
@@ -602,7 +606,7 @@ pen.rectangle([MARGIN, y, MARGIN + CW, y + 74], fill=(250, 232, 228), outline=RE
 pen.text((MARGIN + 14, y + 8), "DATE CHECK", font=font(SERIF_BOLD, 27), fill=RED_DARK)
 dc = ("Every story happened, or was first reported, on Friday 27 November 2026, as dated on the masthead. "
       "Traps excluded: UK net migration (77,000) and the Bank of Korea decision were Thursday 26 Nov news "
-      "and are NOT among the 40. Sources are named on every story. - THE WORLD IN ONE PAGE, 27 Nov 2026")
+      "and are NOT among the 44. Sources are named on every story. - THE WORLD IN ONE PAGE, 27 Nov 2026")
 draw_text_block(MARGIN + 252, y + 9, dc, font(SANS, 19), BODY, CW - 272, 1.12, max_lines=3)
 
 # --- Save ---
